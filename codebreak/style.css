@@ -9,6 +9,7 @@ html, body { margin: 0; height: 100%; background: var(--bg); color: var(--t); fo
 body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
   background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; }
 button { font-family: var(--code); cursor: pointer; }
+pre, code, kbd, samp, textarea, input { font-family: var(--code); }
 .scr { position: fixed; inset: 0; display: none; }
 .scr.on { display: flex; }
 .glow { text-shadow: 0 0 6px currentColor, 0 0 18px currentColor; }
