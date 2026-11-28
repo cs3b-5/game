@@ -1,7 +1,7 @@
 :root {
   --bg: #04060a; --panel: #070b12; --panel2: #0a1019; --line: #12324a;
   --g: #39ff88; --c: #2de2e6; --m: #ff3df2; --r: #ff3355; --y: #ffe14d; --t: #b8f5d0; --dim: #4b6b5e;
-  --code: "M PLUS 1 Code", "BIZ UDGothic", Consolas, monospace;
+  --code: "M PLUS 1 Code", Consolas, "BIZ UDGothic", monospace;
   --head: "DotGothic16", "M PLUS 1 Code", monospace;
 }
 * { box-sizing: border-box; }
