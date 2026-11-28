@@ -33,6 +33,7 @@
     neko_daily: { t: 'ねこ爆弾（デイリー）', unit: '', sub: 'デイリークリアタイム', order: 'asc', ms: true, daily: true },
     chokoku: { t: '彫刻工房', unit: '', sub: '総売上', money: true },
     chokoku_ta: { t: '彫刻工房 タイムアタック', unit: '', sub: '100%までの時間', order: 'asc', time: true },
+    codebreak: { t: 'CODE://BREAK', unit: 'ステージ', sub: 'クリアしたステージ数' },
   };
   const IN_CLAUDE = /(^|\.)claudeusercontent\.com$|(^|\.)claude\.ai$/.test(location.hostname);
   const FB_CONFIG = {
@@ -344,7 +345,7 @@
   }
   // ================= セーブの同期（ほかの端末へ持っていく） =================
   // ゲームのセーブ（localStorage）のうち、下の名前で始まるものだけ。名前（games-account）は送らない
-  const SYNC_PREFIX = ['hottarakashi', 'pachinko-yomatsuri', 'core-digger', 'ad-hell', 'pack-opener', 'bukkenou', 'nazotoki', 'neko-td', 'potion-quest', 'screw-koubou', 'orbit-hop', 'uparupa-spirits', 'uparun', 'upa-kart', 'arashi-ken', 'tsuki-souji', 'shusha-dekinai', 'naraku', 'neko-bakudan', 'teppenkick', 'tier-yomi', 'takoyaki-sim', 'games-rank-best'];
+  const SYNC_PREFIX = ['hottarakashi', 'pachinko-yomatsuri', 'core-digger', 'ad-hell', 'pack-opener', 'bukkenou', 'nazotoki', 'neko-td', 'potion-quest', 'screw-koubou', 'orbit-hop', 'uparupa-spirits', 'uparun', 'upa-kart', 'arashi-ken', 'tsuki-souji', 'shusha-dekinai', 'naraku', 'neko-bakudan', 'teppenkick', 'tier-yomi', 'takoyaki-sim', 'codebreak', 'games-rank-best'];
   const META_K = 'games-sync';
   const syncKeys = () => { const ks = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (SYNC_PREFIX.some(p => k.startsWith(p))) ks.push(k); } } catch (e) {} return ks; };
   const raw = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };

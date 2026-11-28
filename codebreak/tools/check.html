@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><title>CODE://BREAK ステージ検証</title></head>
+<body style="background:#000;color:#0f0;font:13px monospace">
+<p>全ステージの模範解答をコンパイルして、テストに通るか確かめる。?from=6-1 で途中から、?only=3-2 で1つだけ。</p>
+<pre id="o"></pre>
+<script src="../stages1.js"></script><script src="../stages2.js"></script><script src="../stages3.js"></script>
+<script src="../judge.js"></script><script src="../cc/cc.js"></script>
+<script>
+const o = document.getElementById('o'); const log = s => { o.textContent += s + '\n'; window.scrollTo(0, 1e9); };
+const list = CB_JUDGE.build(window.CB_CHAPTERS);
+const q = new URLSearchParams(location.search);
+window.CHECK = { done: false, fails: [] };
+(async () => {
+  log(`ステージ数 ${list.length}（教える ${list.filter(s => s.t === 'teach').length}・考える ${list.filter(s => s.t === 'think').length}・ボス ${list.filter(s => s.t === 'boss').length}）`);
+  await CC.init();
+  let started = !q.get('from');
+  for (const s of list) {
+    if (q.get('only') && s.id !== q.get('only')) continue;
+    if (!started) { if (s.id === q.get('from')) started = true; else continue; }
+    const bad = [];
+    if (!s.title || !s.task || !s.tests.length || !s.hints.length) bad.push('データ不足');
+    if (s.t === 'teach' && (!s.lesson || s.hints.length < 2)) bad.push('解説/ヒント不足');
+    if (s.t !== 'teach' && s.hints.length !== 1) bad.push('ヒントは1つ');
+    const r = await CC.compile(s.ans, s.lang);
+    if (!r.ok) { bad.push('コンパイル失敗\n' + r.log); }
+    else {
+      if (r.log.trim()) bad.push('警告: ' + r.log.trim().split('\n')[0]);
+      const res = await CC.run(r.wasm, s.tests.map(t => t[0]), { timeout: 5000 });
+      res.forEach((x, i) => { if (x.timeout || x.trap || !CB_JUDGE.same(x.out, s.tests[i][1])) bad.push(`テスト${i + 1} NG: in=${JSON.stringify(s.tests[i][0])} exp=${JSON.stringify(s.tests[i][1])} got=${JSON.stringify(x.out)} ${x.trap || ''}${x.timeout ? 'TIMEOUT' : ''}`); });
+    }
+    // 最初のコード（そのまま実行）でテストに通ってしまわないか
+    const r0 = await CC.compile(s.code, s.lang);
+    if (r0.ok) {
+      const res0 = await CC.run(r0.wasm, s.tests.map(t => t[0]), { timeout: 2000 });
+      if (res0.every((x, i) => !x.timeout && !x.trap && CB_JUDGE.same(x.out, s.tests[i][1]))) bad.push('最初のコードで通ってしまう');
+    }
+    log(`${bad.length ? 'NG' : 'OK'} ${s.id} ${s.title} (${r.ms}ms)` + (bad.length ? '\n   ' + bad.join('\n   ') : ''));
+    if (bad.length) CHECK.fails.push(s.id + ': ' + bad.join(' / '));
+  }
+  log(`おわり。NG ${CHECK.fails.length} 件`);
+  CHECK.done = true;
+})().catch(e => { log('ERROR ' + e.message); CHECK.done = true; });
+</script></body></html>

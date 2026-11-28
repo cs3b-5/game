@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CODE://BREAK（コードブレイク）</title>
+<meta name="description" content="本物のC/C++を書いてシステムに侵入する、ハッカー風のプログラミング学習ゲーム">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+1+Code:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="../perf.js"></script>
+</head>
+<body>
+<canvas id="rain"></canvas>
+
+<section id="title" class="scr on">
+  <div class="logo glow" data-t="CODE://BREAK">CODE://BREAK</div>
+  <div class="sub">― 本物の C / C++ でシステムに侵入せよ ―</div>
+  <div class="info" id="tinfo"></div>
+  <div class="row">
+    <button class="btn big" id="bStart">侵入開始</button>
+  </div>
+  <div class="info">コードはこのブラウザの中の clang（WebAssembly）でコンパイル・実行します。ネットには送りません。<br>はじめてのときだけ約19MBのデータを読み込みます（2回目からはキャッシュで速い）。</div>
+</section>
+
+<section id="map" class="scr">
+  <aside id="side">
+    <h2>SECTOR LIST</h2>
+    <div class="total" id="total"></div>
+    <div id="chlist"></div>
+  </aside>
+  <main id="mapmain">
+    <div class="hd"><span class="sec" id="mSec"></span><span class="sub" id="mSub"></span></div>
+    <div id="talk"></div>
+    <svg id="mapsvg" viewBox="0 0 860 330"></svg>
+    <div id="nodeinfo"></div>
+    <div id="drill"></div>
+  </main>
+</section>
+
+<section id="stage" class="scr">
+  <div id="top">
+    <button class="btn" id="bBack">◀ マップ</button>
+    <span id="sTags"></span>
+    <span class="tt" id="sTitle"></span>
+    <span class="sp"></span>
+  </div>
+  <div id="body">
+    <div id="left">
+      <div class="tabs" id="ltabs"></div>
+      <div id="doc"></div>
+    </div>
+    <div id="right">
+      <div id="edbar"><span class="fn" id="fname">main.c</span><span><kbd>Tab</kbd> 字下げ <kbd>Ctrl</kbd>+<kbd>/</kbd> コメント</span><span class="sp"></span><button class="mini" id="bFont">文字サイズ</button><button class="mini" id="bReset">↺ 最初のコードにもどす</button></div>
+      <div class="ed" id="ed"><div class="in"><div class="gut" id="gut"></div><div class="area"><pre id="hl"></pre><textarea id="src" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea></div></div></div>
+      <div id="runbar">
+        <button class="btn" id="bRun">▶ 実行して判定 <kbd>Ctrl</kbd>+<kbd>Enter</kbd></button>
+        <button class="btn c" id="bTry">▷ 自分の入力で試す</button>
+        <span class="msg" id="rmsg"></span>
+      </div>
+      <div class="free" id="free"><label>入力</label><textarea id="stdin" spellcheck="false" placeholder="ここに入力（stdin）を書いて「▷ 自分の入力で試す」"></textarea></div>
+      <div id="con">
+        <div class="tabs" id="ctabs"><button data-k="res" class="on">実行結果</button><button data-k="err">エラー解説</button></div>
+        <div id="conbody"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="status"><span id="stx">コンパイラ：待機中</span><span class="bar"><i id="sbar"></i></span><span class="sp"></span><button id="mute" title="音のオン・オフ">♪ ON</button></div>
+<div id="dlg"><div class="box" id="dbox"></div></div>
+<div id="warn"><div id="wtx"></div></div>
+
+<script src="stages1.js"></script>
+<script src="stages2.js"></script>
+<script src="stages3.js"></script>
+<script src="judge.js"></script>
+<script src="errors.js"></script>
+<script src="cc/cc.js"></script>
+<script src="../rank.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
