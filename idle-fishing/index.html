@@ -229,6 +229,8 @@ load();
 S.chestN = S.chestN || 0;
 // 前のバージョンのセーブにも新しい項目を足す
 S.maxPond = Math.max(S.maxPond || 0, S.pond); S.gold = S.gold || {}; S.trophy = S.trophy || {}; if (S.bossT == null) S.bossT = 120;
+// 究極の魚の👑は前のバージョンでは実質取れなかった。ゴールずみで、もう釣っている究極の魚は金色あつかいにする
+if (S.cleared) F.FISH.forEach(f => { if (f.ult && S.zukan[f.id] && !S.gold[f.id]) S.gold[f.id] = 1; });
 let mute = false; try { mute = localStorage.getItem(SAVE + '-mute') === '1'; } catch (e) {}
 
 // ---------------- 音 ----------------
@@ -792,7 +794,7 @@ const RENDER = {
   zukan(sh) {
     const total = Object.keys(S.zukan).length;
     let h = head(`📖 図鑑 <small style="color:var(--muted)">${total} / ${F.NFISH}</small>`);
-    if (S.cleared) h += `<p class="note" style="color:#ffd040">👑 金色の魚 ${F.goldCount(S)} / ${F.NFISH}（はじめて釣った種類ごとに、ずっと値段+3%。それぞれの池でだけ出る）</p>`;
+    if (S.cleared) h += `<p class="note" style="color:#ffd040">👑 金色の魚 ${F.goldCount(S)} / ${F.NFISH}（はじめて釣った種類ごとに、ずっと値段+3%。それぞれの池でだけ出る。究極の魚はゴール後なら必ず金色）</p>`;
     F.PONDS.forEach((P, pi) => {
       const fs = F.FISH.filter(f => f.pond === pi);
       if (P.dream && !S.cleared && !fs.some(f => S.zukan[f.id])) return;
@@ -929,7 +931,7 @@ function rarePopup(ev) {
 }
 function fishModal(f) {
   const z = S.zukan[f.id], R = F.RAR[f.r];
-  if (!z) { showModal(`<h3>？？？</h3><p>まだ釣っていない魚。<br>${f.pond <= S.maxPond ? `「${esc(F.PONDS[f.pond].nm)}」にいるらしい。🗺️池からもどれるよ。` : '先の池にいるらしい。'}</p><p class="note">レア度：${R.nm}${f.r === 'ULT' ? '<br>運や強化では出やすくならない、とても珍しい魚。その池でのんびり待とう。' : ''}</p><button class="big ghost" data-close>とじる</button>`); return; }
+  if (!z) { showModal(`<h3>？？？</h3><p>まだ釣っていない魚。<br>${f.pond <= S.maxPond ? `「${esc(F.PONDS[f.pond].nm)}」にいるらしい。🗺️池からもどれるよ。` : '先の池にいるらしい。'}</p><p class="note">レア度：${R.nm}${f.r === 'ULT' ? '<br>運や強化では出やすくならない、とても珍しい魚。その池でのんびり待とう。ゴールのあとに釣ると必ず👑金色になる。' : ''}</p><button class="big ghost" data-close>とじる</button>`); return; }
   showModal(`<span class="rar" style="background:${R.c}">${R.nm}</span><canvas class="fishbig"></canvas><h3>${esc(f.nm)}</h3>
     <p>${esc(F.PONDS[f.pond].nm)}の魚<br>釣った数 ${fmt(z.n)}匹・最大 ${z.big.toFixed(2)}倍${S.gold[f.id] ? `<br><span style="color:#ffd040">👑 金色 ${S.gold[f.id]}匹</span>` : S.cleared ? '<br><span style="color:var(--muted)">金色はまだ</span>' : ''}</p><button class="big ghost" data-close>とじる</button>`, card => { card.style.setProperty('--rc', R.c); bigFishCanvas(card, f); }, 'glow');
 }

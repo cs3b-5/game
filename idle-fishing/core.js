@@ -129,7 +129,10 @@ function rollFish(S, rng) {
   const pool = FISH.filter(f => f.r === r && (r === 'ULT' ? f.pond === S.pond : dream || f.pond === S.pond));
   const f = pool[Math.floor(rng() * pool.length)];
   const size = .7 + rng() * .6 + (rng() < .03 ? .6 : 0);   // まれに大物
-  const gold = !PONDS[S.pond].dream && rng() < goldChance(S);   // 金色はそれぞれの池でだけ出る
+  // 金色はそれぞれの池でだけ出る。ただし究極の魚は、ゴールのあとなら必ず金色（夢の池の究極もふくむ）
+  // （前は究極も 1/30000 × 金色1/500 で実質出ず、夢の池の究極は金色になれなかった）
+  const gr = rng();
+  const gold = f.ult ? !!S.cleared : !PONDS[S.pond].dream && gr < goldChance(S);
   return { f, size, gold };
 }
 function valueMult(S) {
