@@ -68,6 +68,12 @@ a.app:hover::after, a.app:focus-visible::after, a.app:hover::before, a.app:focus
 .accNote { font-size: .72rem !important; }
 html { -webkit-text-size-adjust: 100%; }
 button, a, [role=button] { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+/* 期待の最新作（仮の宣伝） */
+.soon { position: relative; width: 100%; max-width: 720px; aspect-ratio: 16 / 7; margin: 0; border-radius: 26px; overflow: hidden; background: #0a0d0f url("countup/room.jpg") center 45% / cover; box-shadow: 0 14px 36px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.08); }
+.soon::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,8,10,.94), rgba(5,8,10,.25) 75%); }
+.soon img { position: absolute; left: 4%; bottom: 8%; width: 62%; height: auto; }
+.soon figcaption { position: absolute; left: 5%; top: 9%; font-weight: 900; font-size: clamp(.95rem, 3.2vw, 1.35rem); letter-spacing: .12em; color: #ff9e47; text-shadow: 0 2px 8px #000; }
+@media (max-width: 520px) { .soon { aspect-ratio: 16 / 9; border-radius: 20px; } .soon img { width: 84%; } }
 </style>
 </head>
 <body>
@@ -86,6 +92,10 @@ button, a, [role=button] { touch-action: manipulation; -webkit-tap-highlight-col
 </div>
 <main>
   <h1>GAMES</h1>
+  <figure class="soon">
+    <figcaption>期待の最新作</figcaption>
+    <img src="countup/logo.webp" alt="カウントアップ" width="1000" height="212">
+  </figure>
   <nav class="grid" aria-label="ゲーム一覧">
 
     <a class="app" href="idle-fishing/index.html" data-name="ほったらかし釣り堀" aria-label="ほったらかし釣り堀">
