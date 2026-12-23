@@ -68,12 +68,15 @@ a.app:hover::after, a.app:focus-visible::after, a.app:hover::before, a.app:focus
 .accNote { font-size: .72rem !important; }
 html { -webkit-text-size-adjust: 100%; }
 button, a, [role=button] { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-/* 期待の最新作（仮の宣伝） */
-.soon { position: relative; width: 100%; max-width: 720px; aspect-ratio: 16 / 7; margin: 0; border-radius: 26px; overflow: hidden; background: #0a0d0f url("countup/room.jpg") center 45% / cover; box-shadow: 0 14px 36px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.08); }
-.soon::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,8,10,.94), rgba(5,8,10,.25) 75%); }
-.soon img { position: absolute; left: 4%; bottom: 8%; width: 62%; height: auto; }
-.soon figcaption { position: absolute; left: 5%; top: 9%; font-weight: 900; font-size: clamp(.95rem, 3.2vw, 1.35rem); letter-spacing: .12em; color: #ff9e47; text-shadow: 0 2px 8px #000; }
-@media (max-width: 520px) { .soon { aspect-ratio: 16 / 9; border-radius: 20px; } .soon img { width: 84%; } }
+/* 期待の最新作（でかい宣伝） */
+.soon { position: relative; width: 100%; height: min(88vh, 62vw); min-height: 460px; margin: 0; overflow: hidden; background: #0a0d0f; }
+.soon .bg { position: absolute; inset: 0; background: url("countup/room.jpg") center 40% / cover; animation: soonIn 14s ease-out both; }
+.soon::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--bg) 0, rgba(12,14,18,.72) 26%, rgba(12,14,18,0) 62%), linear-gradient(to bottom, rgba(5,8,10,.55), transparent 22%); }
+.soon figcaption { position: absolute; z-index: 1; left: 0; right: 0; bottom: 7%; display: grid; justify-items: center; gap: clamp(12px, 2.2vw, 26px); font-weight: 900; font-size: clamp(1.7rem, 5vw, 4rem); line-height: 1.2; letter-spacing: .16em; text-indent: .16em; color: #ff9e47; text-shadow: 0 3px 18px #000, 0 0 40px rgba(255,130,40,.45); }
+.soon img { display: block; width: min(1100px, 92vw); height: auto; }
+@keyframes soonIn { from { transform: scale(1.12); } to { transform: scale(1); } }
+@media (max-width: 520px) { .soon { height: 74vh; } }
+@media (prefers-reduced-motion: reduce) { .soon .bg { animation: none; } }
 </style>
 </head>
 <body>
@@ -90,12 +93,12 @@ button, a, [role=button] { touch-action: manipulation; -webkit-tap-highlight-col
     <p class="accNote">集めるのは、この名前だけ（ほかの端末でも使うときは合言葉も）。メールアドレスや本名は使いません。名前はほかの人にも見えるので、本名や個人がわかる名前はやめておこう。</p>
   </form>
 </div>
+<figure class="soon">
+  <div class="bg"></div>
+  <figcaption>期待の最新作<img src="countup/logo.webp" alt="カウントアップ" width="1800" height="382"></figcaption>
+</figure>
 <main>
   <h1>GAMES</h1>
-  <figure class="soon">
-    <figcaption>期待の最新作</figcaption>
-    <img src="countup/logo.webp" alt="カウントアップ" width="1000" height="212">
-  </figure>
   <nav class="grid" aria-label="ゲーム一覧">
 
     <a class="app" href="idle-fishing/index.html" data-name="ほったらかし釣り堀" aria-label="ほったらかし釣り堀">
